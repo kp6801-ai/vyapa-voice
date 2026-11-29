@@ -47,7 +47,7 @@ MULTIPLIERS = {"sau": 100, "shambhar": 100, "vanda": 100, "hundred": 100, "hazaa
 
 DEVANAGARI_WORDS = {
     "एक": "ek", "दो": "do", "तीन": "teen", "चार": "char", "पांच": "paanch", "पाँच": "paanch",
-    "दस": "das", "बीस": "bees", "सौ": "sau", "किलो": "kilo", "उधार": "udhaar", "नकद": "cash",
+    "दस": "das", "बीस": "bees", "सौ": "sau", "किलो": "kilo", "उधार": "udhaar", "उधर": "udhaar", "नकद": "cash",
     "कैश": "cash", "यूपीआई": "upi", "दिए": "diye", "दिये": "diye", "रुपये": "rupaye", "रुपए": "rupaye",
     "कितना": "kitna", "कितनी": "kitni", "बाकी": "baaki", "आज": "aaj", "हाँ": "haan", "हां": "haan",
     "ठीक": "theek", "है": "hai", "गलत": "galat", "कैंसल": "cancel", "चीनी": "cheeni", "तेल": "tel",

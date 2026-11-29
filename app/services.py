@@ -53,26 +53,33 @@ def transcribe(audio: bytes, filename: str, content_type: str, lang: str | None 
     return {"transcript": body.get("transcript", ""), "language": body.get("language_code")}
 
 
+# Bulbul v4 conversational voices, one per screen language. SARVAM_SPEAKER overrides all of them.
+V4_SPEAKERS = {"hi": "sanchita_hi_assistant", "mr": "ishita_mr_conversational", "te": "pooja_te_conversation",
+               "gu": "pooja_gu_conversational", "en": "simran_en_conversation"}
+
+
 def speak(text: str, lang: str) -> str | None:
-    """Text to speech with Sarvam Bulbul. Returns base64 WAV, or None without a key."""
+    """Text to speech with Sarvam Bulbul. Returns base64 WAV, or None without a key.
+    Tries the conversational v4 voice first, then the older v3 voice, then gives up (the browser speaks)."""
     key = sarvam_key()
     if not key or not text:
         return None
-    payload = {
-        "text": text[:480],
-        "target_language_code": LANG_CODES.get(lang, "hi-IN"),
-        "speaker": os.environ.get("SARVAM_SPEAKER", "priya"),
-        "model": os.environ.get("SARVAM_TTS_MODEL", "bulbul:v3"),
-    }
-    try:
-        with httpx.Client(timeout=30) as client:
-            r = client.post(f"{SARVAM_URL}/text-to-speech",
-                            headers={"api-subscription-key": key}, json=payload)
-        r.raise_for_status()
-        audios = r.json().get("audios") or []
-        return audios[0] if audios else None
-    except httpx.HTTPError:
-        return None  # the browser speaks the line instead
+    model = os.environ.get("SARVAM_TTS_MODEL") or "bulbul:v4-flash"
+    speaker = os.environ.get("SARVAM_SPEAKER") or (V4_SPEAKERS.get(lang, V4_SPEAKERS["hi"]) if "v4" in model else "priya")
+    tries = [(model, speaker)] + ([("bulbul:v3", "priya")] if "v4" in model else [])
+    for m, sp in tries:
+        payload = {"text": text[:480], "target_language_code": LANG_CODES.get(lang, "hi-IN"), "speaker": sp, "model": m}
+        try:
+            with httpx.Client(timeout=30) as client:
+                r = client.post(f"{SARVAM_URL}/text-to-speech",
+                                headers={"api-subscription-key": key}, json=payload)
+            r.raise_for_status()
+            audios = r.json().get("audios") or []
+            if audios:
+                return audios[0]
+        except httpx.HTTPError:
+            continue
+    return None  # the browser speaks the line instead
 
 
 GEMINI_PROMPT = """You read what a small shop owner in India said into a voice ledger app.

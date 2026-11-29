@@ -10,8 +10,8 @@ services:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-flash-lite-latest}
       SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-saarika:v2.5}
-      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-bulbul:v3}
-      SARVAM_SPEAKER: ${SARVAM_SPEAKER:-priya}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-bulbul:v4-flash}
+      SARVAM_SPEAKER: ${SARVAM_SPEAKER:-}
     volumes:
       - vyapa-data:/srv/data
 volumes:
