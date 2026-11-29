@@ -122,7 +122,8 @@ async def voice(audio: UploadFile = File(...), pending: str = Form("")):
     if len(data) < 1200:  # under a quarter second of audio
         return with_voice({"status": "retry", "say": TEXT[_lang()]["retry"], "options": [], "transcript": ""})
     try:
-        heard = services.transcribe(data, audio.filename or "clip.webm", audio.content_type or "audio/webm")
+        heard = services.transcribe(data, audio.filename or "clip.webm", audio.content_type or "audio/webm",
+                                    lang=_lang() if pending else None)
     except httpx.HTTPError:
         return with_voice({"status": "retry", "say": TEXT[_lang()]["retry"], "options": [], "transcript": ""})
     text = (heard.get("transcript") or "").strip()

@@ -33,8 +33,9 @@ def key_status() -> dict:
     return {"sarvam": bool(sarvam_key()), "gemini": bool(gemini_key())}
 
 
-def transcribe(audio: bytes, filename: str, content_type: str) -> dict:
-    """Speech to text with Sarvam Saarika. Language is detected from the audio."""
+def transcribe(audio: bytes, filename: str, content_type: str, lang: str | None = None) -> dict:
+    """Speech to text with Sarvam Saarika. Language is detected from the audio, unless `lang` is given:
+    a one-word answer ("haan") is too short to detect, so answers use the shop's language."""
     key = sarvam_key()
     if not key:
         raise KeyMissing("SARVAM_API_KEY")
@@ -43,8 +44,9 @@ def transcribe(audio: bytes, filename: str, content_type: str) -> dict:
         r = client.post(
             f"{SARVAM_URL}/speech-to-text",
             headers={"api-subscription-key": key},
-            data={"model": model, "language_code": "unknown"},
-            files={"file": (filename, audio, content_type or "audio/webm")},
+            data={"model": model, "language_code": LANG_CODES.get(lang, "unknown") if lang else "unknown"},
+            # Sarvam accepts the bare type only: Chrome sends "audio/webm;codecs=opus"
+            files={"file": (filename, audio, (content_type or "audio/webm").split(";")[0].strip())},
         )
     r.raise_for_status()
     body = r.json()
