@@ -87,7 +87,7 @@ def build_card(intent: dict, ledger: Ledger) -> dict:
 def _question_for(card: dict, lang: str) -> tuple[str, list[dict]]:
     need = card["needs"][0]
     if need == "customer_pick":
-        return t(lang, "pick_customer", name=card["party_name"]), card["options"]["customer_pick"]
+        return t(lang, "pick_customer", name=spoken_name(lang, card["party_name"])), card["options"]["customer_pick"]
     if need == "new_customer":
         return t(lang, "new_customer", name=card["party_name"]), [
             {"value": "yes", "label": "✓"}, {"value": "no", "label": "✕"}]

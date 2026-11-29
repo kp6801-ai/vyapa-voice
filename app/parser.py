@@ -59,6 +59,8 @@ DEVANAGARI_WORDS = {
 
 
 DEVANAGARI_WORDS.update({
+    "वाले": "wale", "वाला": "wala", "नया": "naya", "नए": "naye", "घर": "ghar", "करो": "karo", "पहले": "pehle",
+    "दूसरे": "doosre", "हाँजी": "haan", "ओके": "ok", "सही": "sahi", "मिला": "mila", "मिले": "mile",
     "छह": "chhe", "छः": "chhe", "सात": "saat", "आठ": "aath", "नौ": "nau", "तीस": "tees", "चालीस": "chalis",
     "पचास": "pachas", "साठ": "saath", "सत्तर": "sattar", "अस्सी": "assi", "नब्बे": "nabbe", "हज़ार": "hazaar",
     "हजार": "hazaar", "डेढ़": "dedh", "ढाई": "dhaai", "आधा": "aadha", "पाव": "paav", "पच्चीस": "pachees",
