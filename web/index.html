@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vyapa Voice</title>
+<meta name="theme-color" content="#0b0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">Vyapa</span>
+    <span class="shop" id="shop">…</span>
+  </div>
+  <select id="lang" aria-label="Language"></select>
+</header>
+<p class="keys" id="keys" hidden></p>
+
+<section class="totals" aria-label="Today">
+  <div><small id="l-sales">आज बिक्री</small><b id="t-sales">0</b></div>
+  <div class="udhaar"><small id="l-udhaar">आज उधार</small><b id="t-udhaar">0</b></div>
+  <div><small id="l-recv">आज मिले</small><b id="t-recv">0</b></div>
+</section>
+
+<main class="stage" id="stage" aria-live="polite">
+  <p class="heard" id="heard" hidden></p>
+  <div class="card" id="card" hidden></div>
+  <p class="say" id="say"></p>
+  <div class="options" id="options"></div>
+  <div class="actions" id="actions" hidden>
+    <button class="ok" id="ok" aria-label="Confirm">✓</button>
+    <button class="no" id="no" aria-label="Cancel">✕</button>
+  </div>
+  <div class="undo" id="undo" hidden>
+    <span id="undo-text"></span>
+    <button id="undo-btn">Undo</button>
+    <i id="undo-bar"></i>
+  </div>
+</main>
+
+<section class="try" id="try">
+  <small id="l-try">Try saying</small>
+  <div class="chips" id="chips"></div>
+</section>
+
+<nav class="tabs">
+  <button class="on" data-tab="today" id="tab-today">Today</button>
+  <button data-tab="khata" id="tab-khata">Khata</button>
+  <button data-tab="stock" id="tab-stock">Stock</button>
+</nav>
+<section class="list" id="list"></section>
+
+<footer class="dock">
+  <form class="type" id="type-form" autocomplete="off">
+    <input id="type-input" placeholder="Type instead…" aria-label="Type instead">
+  </form>
+  <button class="mic" id="mic" aria-label="Hold and speak">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
+  </button>
+  <small class="hint" id="hint">दबाकर बोलिए</small>
+</footer>
+<audio id="player"></audio>
+<script src="/static/app.js"></script>
+</body>
+</html>

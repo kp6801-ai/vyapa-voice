@@ -1,0 +1,18 @@
+services:
+  vyapa:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      # All optional. Without keys the app starts, the typed and tap flow works,
+      # and voice features say "key not set". See .env.example.
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-flash-lite-latest}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-saarika:v2.5}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-bulbul:v2}
+      SARVAM_SPEAKER: ${SARVAM_SPEAKER:-anushka}
+    volumes:
+      - vyapa-data:/srv/data
+volumes:
+  vyapa-data:
