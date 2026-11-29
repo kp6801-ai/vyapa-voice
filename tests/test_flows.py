@@ -143,3 +143,11 @@ def test_readback_languages(led):
     for lang in ("hi", "mr", "te", "gu", "en"):
         text = logic.readback(r["card"], lang)
         assert "100" in text
+
+
+def test_devanagari_transcript_from_sarvam(led):
+    # what Saarika returns for spoken Hindi: native script, numbers as words
+    r = turn(led, "सुनीता जी के खाते में दो किलो चीनी और एक पैकेट तेल कुल एक सौ अस्सी रुपये उधार")
+    assert r["status"] == "card"
+    assert r["card"]["total"] == 180 and r["card"]["mode"] == "udhaar"
+    assert "लिख दूँ" in r["say"]

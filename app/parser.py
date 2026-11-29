@@ -57,6 +57,21 @@ DEVANAGARI_WORDS = {
     "अग्रवाल": "agarwal", "बाद": "baad", "में": "mein", "देना": "dena",
 }
 
+
+DEVANAGARI_WORDS.update({
+    "छह": "chhe", "छः": "chhe", "सात": "saat", "आठ": "aath", "नौ": "nau", "तीस": "tees", "चालीस": "chalis",
+    "पचास": "pachas", "साठ": "saath", "सत्तर": "sattar", "अस्सी": "assi", "नब्बे": "nabbe", "हज़ार": "hazaar",
+    "हजार": "hazaar", "डेढ़": "dedh", "ढाई": "dhaai", "आधा": "aadha", "पाव": "paav", "पच्चीस": "pachees",
+    "खाते": "khate", "लीटर": "litre", "पीस": "piece", "अंडे": "ande", "अंडा": "anda", "मैगी": "maggi",
+    "बिस्कुट": "biscuit", "घी": "ghee", "हल्दी": "haldi", "मिर्च": "mirch", "मिर्ची": "mirchi", "पोहा": "poha",
+    "सूजी": "sooji", "बेसन": "besan", "मैदा": "maida", "चाय": "chai", "पत्ती": "patti", "साखर": "sakhar",
+    "तांदूळ": "tandul", "पीठ": "pith", "मीठ": "meeth", "दिया": "diya", "दिले": "dile", "आई": "aayi", "आए": "aaye",
+    "आला": "aala", "उधारी": "udhari", "रोख": "rokh", "नकद": "cash", "ऑनलाइन": "online", "कैंसिल": "cancel",
+    "फ़रीदा": "farida", "फरीदा": "farida", "सुरेश": "suresh", "मीना": "meena", "गोपाल": "gopal", "कविता": "kavita",
+    "पटेल": "patel", "रेड्डी": "reddy", "किसको": "kisko", "कितने": "kitne", "बचे": "bache", "का": "ka", "की": "ki", "के": "ke",
+    "हाँजी": "haan", "जी": "ji", "नहीं": "nahi", "हिसाब": "hisaab", "दाल": "dal", "दूध": "doodh",
+})
+
 MODE_WORDS = {
     "udhaar": "udhaar", "udhar": "udhaar", "udhari": "udhaar", "credit": "udhaar", "khate": "udhaar",
     "khata": "udhaar", "appu": "udhaar", "baaki": None,  # "baaki" alone is a balance question word

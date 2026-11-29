@@ -4,65 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vyapa Voice</title>
-<meta name="theme-color" content="#0b0d12">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/style.css">
+<meta name="theme-color" content="#e6eeff">
+<link rel="stylesheet" href="/static/style.css?v=5">
 </head>
-<body>
-<header class="top">
-  <div class="brand">
-    <span class="logo">Vyapa</span>
-    <span class="shop" id="shop">…</span>
-  </div>
-  <select id="lang" aria-label="Language"></select>
-</header>
-<p class="keys" id="keys" hidden></p>
+<body data-mode="books">
 
-<section class="totals" aria-label="Today">
-  <div><small id="l-sales">आज बिक्री</small><b id="t-sales">0</b></div>
-  <div class="udhaar"><small id="l-udhaar">आज उधार</small><b id="t-udhaar">0</b></div>
-  <div><small id="l-recv">आज मिले</small><b id="t-recv">0</b></div>
-</section>
+<!-- BOOKS: light, frosted blue -->
+<div class="books" id="books">
+  <header class="top">
+    <div>
+      <small class="fy">FY 2025-26</small>
+      <h1 class="h shop" id="shop">…</h1>
+    </div>
+    <select id="lang" class="pill" aria-label="Language"></select>
+  </header>
+  <p class="keys" id="keys" hidden></p>
 
-<main class="stage" id="stage" aria-live="polite">
-  <p class="heard" id="heard" hidden></p>
-  <div class="card" id="card" hidden></div>
-  <p class="say" id="say"></p>
-  <div class="options" id="options"></div>
-  <div class="actions" id="actions" hidden>
-    <button class="ok" id="ok" aria-label="Confirm">✓</button>
-    <button class="no" id="no" aria-label="Cancel">✕</button>
-  </div>
-  <div class="undo" id="undo" hidden>
-    <span id="undo-text"></span>
-    <button id="undo-btn">Undo</button>
-    <i id="undo-bar"></i>
-  </div>
-</main>
+  <section class="hero">
+    <div class="tile blue">
+      <small id="l-collect">To collect</small>
+      <b class="num big">₹<span id="t-collect">0</span></b>
+      <small><span id="t-parties">0</span> <span id="l-parties">parties</span></small>
+    </div>
+    <div class="tile">
+      <small id="l-udhaar">Udhaar today</small>
+      <b class="num big red">₹<span id="t-udhaar">0</span></b>
+      <small>&nbsp;</small>
+    </div>
+    <div class="tile">
+      <small id="l-sales">Sales today</small>
+      <b class="num">₹<span id="t-sales">0</span></b>
+    </div>
+    <div class="tile">
+      <small id="l-recv">Received today</small>
+      <b class="num green">₹<span id="t-recv">0</span></b>
+    </div>
+  </section>
 
-<section class="try" id="try">
-  <small id="l-try">Try saying</small>
-  <div class="chips" id="chips"></div>
-</section>
-
-<nav class="tabs">
-  <button class="on" data-tab="today" id="tab-today">Today</button>
-  <button data-tab="khata" id="tab-khata">Khata</button>
-  <button data-tab="stock" id="tab-stock">Stock</button>
-</nav>
-<section class="list" id="list"></section>
-
-<footer class="dock">
-  <form class="type" id="type-form" autocomplete="off">
-    <input id="type-input" placeholder="Type instead…" aria-label="Type instead">
-  </form>
-  <button class="mic" id="mic" aria-label="Hold and speak">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
+  <button class="say-bar" id="say-bar" type="button">
+    <span class="dot"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg></span>
+    <span><b id="l-hold">Hold the mic and say it</b><small id="l-example">“Sunita ne 100 diye, UPI se”</small></span>
   </button>
-  <small class="hint" id="hint">दबाकर बोलिए</small>
-</footer>
+
+  <section class="panel">
+    <nav class="seg" id="tabs">
+      <button class="on" data-tab="today" id="tab-today">Today</button>
+      <button data-tab="khata" id="tab-khata">Khata</button>
+      <button data-tab="stock" id="tab-stock">Stock</button>
+    </nav>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="try">
+    <small id="l-try">Try saying</small>
+    <div class="chips" id="chips"></div>
+    <form id="type-form" autocomplete="off"><input id="type-input" placeholder="Or type…" aria-label="Type"></form>
+  </section>
+</div>
+
+<!-- VOICE: dark ink with blue glow -->
+<div class="voice" id="voice" hidden>
+  <header class="vtop">
+    <button class="round" id="v-close" aria-label="Close">✕</button>
+    <span id="v-title">Listening</span>
+    <span class="pill dark" id="v-lang">हिंदी</span>
+  </header>
+  <small class="vfy" id="v-shop"></small>
+
+  <canvas id="wave" aria-hidden="true"></canvas>
+
+  <p class="said h" id="said"></p>
+  <p class="clock" id="clock">00:00</p>
+
+  <div class="heard" id="heard-box" hidden>
+    <small id="l-heard">Heard so far</small>
+    <div class="hchips" id="hchips"></div>
+  </div>
+
+  <div class="vcard" id="vcard" hidden></div>
+  <p class="ask" id="ask"></p>
+  <div class="options" id="options"></div>
+
+  <footer class="vfoot">
+    <div class="confirm" id="confirm" hidden>
+      <button class="ghost" id="redo"><svg class="ico" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg> <span id="l-redo">Redo</span></button>
+      <button class="primary" id="ok">✓ <span id="l-save">Save</span></button>
+    </div>
+    <button class="mic" id="v-mic" aria-label="Hold and speak"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg></button>
+    <small class="note" id="l-nothing">Nothing is saved until you tap.</small>
+  </footer>
+</div>
+
+<div class="toast" id="toast" hidden>
+  <span id="toast-text"></span>
+  <button id="undo-btn">Undo</button>
+  <i id="undo-bar"></i>
+</div>
+
+<!-- bottom nav with the mic in the middle -->
+<nav class="dock" id="dock">
+  <button class="nav on" data-tab="today"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><small id="n-home">Home</small></button>
+  <button class="nav" data-tab="khata"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></svg><small id="n-khata">Khata</small></button>
+  <button class="mic" id="mic" aria-label="Hold and speak"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg></button>
+  <button class="nav" data-tab="stock"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><small id="n-stock">Stock</small></button>
+  <button class="nav" id="reset-btn"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><small>Demo</small></button>
+</nav>
+
 <audio id="player"></audio>
-<script src="/static/app.js"></script>
+<script src="/static/app.js?v=5"></script>
 </body>
 </html>

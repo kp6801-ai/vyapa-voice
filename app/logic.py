@@ -5,7 +5,7 @@ tap or spoken yes. Prices and totals always come from the ledger.
 """
 from __future__ import annotations
 
-from .i18n import item_label, qty_text, t, unit_label
+from .i18n import MODE_SPOKEN, SPOKEN, item_label, join_items, qty_text, spoken_name, t, unit_label
 from .ledger import Ledger
 
 CONFIDENCE_FLOOR = 0.45
@@ -104,18 +104,22 @@ def _question_for(card: dict, lang: str) -> tuple[str, list[dict]]:
 
 
 def readback(card: dict, lang: str) -> str:
+    """What the app says back before saving, phrased like a helper at the counter."""
+    lines = SPOKEN.get(lang, SPOKEN["hi"])
+    modes = MODE_SPOKEN.get(lang, MODE_SPOKEN["hi"])
+    name = spoken_name(lang, card.get("party_name"))
+    items = join_items(lang, [f"{qty_text(ln['qty'])} {unit_label(lang, ln['unit'])} {item_label(lang, ln['name'])}"
+                              for ln in card["items"]])
+    mode = modes.get(card.get("mode") or "cash", "")
     if card["type"] == "payment":
-        return f"{card['party_name']} {t(lang, 'paid', amount=card['total'])}, {t(lang, card['mode'] or 'cash')}. {t(lang, 'confirm')}"
-    parts = []
-    if card["party_name"]:
-        parts.append(card["party_name"] + (" " + t(lang, "from") if card["type"] == "purchase" else ""))
-    for ln in card["items"]:
-        parts.append(f"{qty_text(ln['qty'])} {unit_label(lang, ln['unit'])} {item_label(lang, ln['name'])}")
-    tail = f"{t(lang, 'total')} {card['total']} {t(lang, 'rupees')}"
-    if card["mode"]:
-        tail += f", {t(lang, card['mode'])}"
-    parts.append(tail)
-    return ", ".join(parts) + ". " + t(lang, "confirm")
+        return lines["payment"].format(name=name, total=card["total"], mode=mode)
+    if card["type"] == "purchase":
+        later = lines["later"] if card.get("mode") == "udhaar" else ""
+        return lines["purchase"].format(name=name, items=items, total=card["total"], later=later)
+    if name and card.get("mode") == "udhaar":
+        return lines["sale_credit"].format(name=name, items=items, total=card["total"], mode=mode)
+    lead = f"{name}, " if name else ""
+    return lines["sale"].format(name=lead, items=items, total=card["total"], mode=mode)
 
 
 def answer_question(q: dict, ledger: Ledger, lang: str) -> str:
@@ -127,9 +131,9 @@ def answer_question(q: dict, ledger: Ledger, lang: str) -> str:
         matches = [c for c in ledger.customers() if c["name"].lower() == str(subject).lower()]
         if matches:
             if len(matches) > 1:
-                return " ".join(t(lang, "balance", name=f"{c['name']} ({c['nickname']})", amount=c["balance"])
+                return " ".join(t(lang, "balance", name=f"{spoken_name(lang, c['name'])} ({c['nickname']})", amount=c["balance"])
                                 for c in matches)
-            return t(lang, "balance", name=matches[0]["name"], amount=matches[0]["balance"])
+            return t(lang, "balance", name=spoken_name(lang, matches[0]["name"]), amount=matches[0]["balance"])
     if kind == "stock" and subject:
         item = next((i for i in ledger.items() if i["name"] == subject), None)
         if item:

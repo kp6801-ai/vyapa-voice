@@ -88,8 +88,8 @@ def index():
 def state():
     lang = _lang()
     return {
-        "shop": ledger.setting("shop", "My shop"), "lang": lang, "langs": LANGS, "text": TEXT[lang],
-        "keys": services.key_status(), "totals": ledger.today_totals(), "entries": ledger.today_entries()[:30],
+        "shop": ledger.setting("shop", "My shop"), "lang": lang, "langs": LANGS, "text": {**TEXT["en"], **TEXT[lang]},
+        "keys": services.key_status(), "totals": {**ledger.today_totals(), "to_collect": sum(max(c["balance"], 0) for c in ledger.customers()), "parties_due": sum(1 for c in ledger.customers() if c["balance"] > 0)}, "entries": ledger.today_entries()[:30],
         "customers": ledger.customers(), "items": ledger.items(), "suppliers": ledger.suppliers(),
         "labels": {"items": {i["name"]: item_label(lang, i["name"]) for i in ledger.items()},
                    "units": {u: unit_label(lang, u) for u in ("kg", "packet", "piece")}},

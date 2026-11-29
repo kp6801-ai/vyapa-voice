@@ -59,8 +59,8 @@ def speak(text: str, lang: str) -> str | None:
     payload = {
         "text": text[:480],
         "target_language_code": LANG_CODES.get(lang, "hi-IN"),
-        "speaker": os.environ.get("SARVAM_SPEAKER", "anushka"),
-        "model": os.environ.get("SARVAM_TTS_MODEL", "bulbul:v2"),
+        "speaker": os.environ.get("SARVAM_SPEAKER", "priya"),
+        "model": os.environ.get("SARVAM_TTS_MODEL", "bulbul:v3"),
     }
     try:
         with httpx.Client(timeout=30) as client:
